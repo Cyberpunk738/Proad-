@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proad — Codex for circuit boards</title>
+<meta name="description" content="Describe the circuit board you need and follow Proad from schematic through routing and verification.">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/landing.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#" aria-label="Proad home"><span class="mark" aria-hidden="true"></span>Proad</a>
+  <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#workflow">How it works</a><a class="button quiet" href="/workspace">Open workspace <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>Codex for<br>circuit boards.</h1>
+      <p class="hero-lead">An AI agent that designs, routes, and verifies PCBs.</p>
+      <p>Describe a two-layer temperature sensor board in plain English. Proad generates an editable KiCad project and shows which checks it passed.</p>
+      <div class="controls"><a class="button primary" href="/workspace">Try a live run</a><a class="button quiet" href="#demo">Watch the 95-second demo</a></div>
+    </div>
+    <figure class="repair-view">
+      <figcaption>Recorded repair · upper-left corner</figcaption>
+      <div class="repair-crop"><img id="repair-image" src="/example-before.svg" alt="First layout, with resistor R1 beside mounting hole H1"></div>
+      <div class="controls" aria-label="Recorded layout"><button class="button quiet" id="first-layout" aria-pressed="true">First attempt</button><button class="button quiet" id="fixed-layout" aria-pressed="false">After repair</button></div>
+      <p id="repair-note" aria-live="polite">The space reserved for resistor R1 overlaps the space around screw hole H1.</p>
+    </figure>
+  </section>
+  <section class="wrap landing-section workflow" id="workflow" aria-labelledby="workflow-title">
+    <div class="section-heading">
+      <h2 id="workflow-title">How Proad works</h2>
+      <p>From a plain-English brief to editable circuit board files. Follow each step, including the checks and any repairs along the way.</p>
+    </div>
+    <div class="process-overview" aria-label="Workflow overview">
+      <span>Your idea</span><span aria-hidden="true" class="process-line"></span><span>Proad designs &amp; checks</span><span aria-hidden="true" class="process-line"></span><span>Your board files</span>
+    </div>
+    <ol class="process-grid">
+      <li class="process-card">
+        <div class="process-visual brief-visual" aria-hidden="true">
+          <div class="mini-window"><span class="mini-label">Board brief</span><p>A temperature sensor board.<br>30 &times; 25 mm. Connector on the right.<br>Two mounting holes.</p><span class="mini-action">Run design</span></div>
+        </div>
+        <div class="process-copy"><span class="process-owner">You set the direction</span><h3>Describe your board.</h3><p>Start with the example. Choose the board size, connector side, and mounting holes, then select <strong>Run design</strong>.</p></div>
+      </li>
+      <li class="process-card">
+        <div class="process-visual circuit-visual" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="circuit-drawing" fill="none"><path d="M40 55H105M40 105H105M195 55H255V105H195M150 25V38M150 122V140"/><rect x="105" y="38" width="90" height="84" rx="9"/><path d="M120 31V38M135 31V38M165 31V38M180 31V38M120 122V129M135 122V129M165 122V129M180 122V129"/><circle cx="40" cy="55" r="5"/><circle cx="40" cy="105" r="5"/><circle cx="255" cy="55" r="5"/><text x="150" y="77" text-anchor="middle">DS1621</text><text x="150" y="96" text-anchor="middle" class="circuit-caption">temperature sensor</text></svg>
+          <span class="visual-caption">Connections first. Placement next.</span>
+        </div>
+        <div class="process-copy"><span class="process-owner">Proad builds the circuit</span><h3>Give every part a place.</h3><p>Proad checks that your request is supported, draws how the parts connect, and arranges them on the board.</p></div>
+      </li>
+      <li class="process-card">
+        <div class="process-visual route-visual" aria-hidden="true"><img src="/example-board.svg" alt="" loading="lazy"><span class="visual-pill">Two copper layers</span></div>
+        <div class="process-copy"><span class="process-owner">Proad connects the parts</span><h3>Find a path for each connection.</h3><p>Proad routes copper paths between the parts across two layers. These paths carry the board's electrical signals.</p></div>
+      </li>
+      <li class="process-card">
+        <div class="process-visual checks-visual" aria-hidden="true"><div class="mini-checks"><div><span class="mini-check">&#10003;</span> Electrical connections <span>Pass</span></div><div><span class="mini-check">&#10003;</span> Layout &amp; spacing <span>Pass</span></div><div><span class="mini-check">&#10003;</span> Size &amp; mounting holes <span>Pass</span></div></div></div>
+        <div class="process-copy"><span class="process-owner">KiCad checks the design</span><h3>Check the details.</h3><p>KiCad looks for electrical and layout issues. Proad also checks the circuit connections, board size, connector, and holes against the brief.</p></div>
+      </li>
+      <li class="process-card">
+        <div class="process-visual repair-visual" aria-hidden="true"><div class="repair-example"><div class="repair-state"><span class="mini-label">Issue found</span><div class="repair-parts"><span class="hole-part">H1</span><span class="resistor-part">R1</span></div><span class="repair-caption">Placement areas overlap</span></div><div class="repair-state repaired"><span class="mini-label">Repair &amp; recheck</span><div class="repair-parts"><span class="hole-part">H1</span><span class="resistor-part">R1</span></div><span class="repair-caption">Resistor moved clear</span></div></div></div>
+        <div class="process-copy"><span class="process-owner">Proad can try again</span><h3>Repair. Reroute. Recheck.</h3><p>For supported issues, Proad tries a limited fix, reroutes, and checks again. If it cannot pass, it stops and keeps the findings in the audit trail.</p></div>
+      </li>
+      <li class="process-card">
+        <div class="process-visual files-visual" aria-hidden="true"><div class="mini-package"><div class="package-heading"><span class="package-icon">ZIP</span><div><strong>Your board package</strong><span>Available after checks pass</span></div></div><div class="package-files"><span>Editable KiCad project</span><span>Parts list</span><span>Manufacturing files</span><span>Check reports</span></div></div></div>
+        <div class="process-copy"><span class="process-owner">You take it from here</span><h3>Keep the files. See the evidence.</h3><p>Download the editable design, parts list, and manufacturing files. The audit trail shows what passed and what Proad retried.</p></div>
+      </li>
+    </ol>
+    <div class="process-footer"><div><strong>One brief. A visible design process.</strong><p>Software checks come first. Fabrication and physical testing are separate steps.</p></div><a class="button primary" href="/workspace">Try the example brief</a></div>
+  </section>
+  <section class="wrap landing-section" id="demo">
+    <div class="section-heading"><h2>Watch Proad recover from a real PCB error.</h2><p>Watch copper paths appear, see the repair, then compare a revision that moves the connector to the left.</p></div>
+    <div class="demo-grid">
+      <video controls playsinline preload="none" poster="/demo-poster.jpg" aria-label="Captioned demo of a live board design, repair, and connector revision">
+        <source src="/proad-demo.mp4" type="video/mp4"><a href="/proad-demo.mp4">Open the demo video</a>
+      </video>
+      <div class="demo-evidence">
+        <h3>The board brief</h3>
+        <blockquote>Design a two-layer, 3.3 V I²C temperature sensor board no larger than 30 × 25 mm. Put a four-pin connector on the right edge and add two mounting holes.</blockquote>
+        <h3>What happened</h3>
+        <ol><li>KiCad reported an overlap between resistor <strong>R1</strong> and mounting hole <strong>H1</strong>.</li>
+        <li>Proad moved R1 by <strong>1.52 mm</strong>, kept H1 in place, and rerouted the board.</li>
+        <li>The corrected board passed with <strong>zero electrical and layout violations</strong>.</li></ol>
+      </div>
+    </div>
+    <div class="landing-boards">
+      <figure><figcaption>Before repair <span>Overlap detected</span></figcaption><div class="landing-board-image"><img src="/example-before.svg" alt="First board layout with an overlap near H1" loading="lazy"><span class="repair-marker" aria-hidden="true">R1 / H1</span></div></figure>
+      <figure><figcaption>After repair <span>Checks passed</span></figcaption><div class="landing-board-image"><img src="/example-board.svg" alt="Verified board after R1 was moved away from H1" loading="lazy"><span class="repair-marker repair-marker-after" aria-hidden="true">R1 / H1</span></div></figure>
+    </div>
+  </section>
+  <section class="wrap landing-section outputs" id="outputs">
+    <div><h2>Open the actual files.</h2><p>Inspect the editable schematic and PCB, bill of materials, Gerbers, drill files, and audit trail from a completed run.</p></div>
+    <div class="controls"><a class="button primary" href="/proad-sample.zip" download>Download sample board ZIP</a><a class="button quiet" href="https://github.com/Cyberpunk738/Proad">View source</a></div>
+  </section>
+  <section class="wrap landing-section questions" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What can Proad design today?</summary><p>The demo covers two-layer, 3.3 V I²C temperature sensor boards. You can change the outline within the supported range, choose the connector edge, and select the mounting hole diagonal.</p></details>
+    <details><summary>Do I need to install KiCad?</summary><p>You can run the hosted demo directly in your browser without signing in. Install KiCad if you want to open and edit the downloaded project yourself.</p></details>
+    <details><summary>What happens if verification fails?</summary><p>Proad records the violation and tries a limited repair. If the checks still fail, it stops, leaves the audit trail available, and withholds the fabrication files.</p></details>
+    <details><summary>Has the board been physically tested?</summary><p>The sample passed electrical and layout checks in KiCad. Fabrication and bench testing are separate steps.</p></details>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="#"><span class="mark" aria-hidden="true"></span>Proad</a><a href="/workspace">Open workspace</a></footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design workspace · Proad</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body class="studio">
+<header class="studio-bar"><a class="logo" href="/" aria-label="Proad home"><span class="mark" aria-hidden="true"></span>Proad</a><span class="studio-divider" aria-hidden="true">/</span><h1>Design workspace</h1><a class="studio-home" href="/">Back to overview</a></header>
+<main class="studio-layout" id="workspace">
+  <aside class="studio-sidebar">
+    <div class="studio-project">Temperature sensor board<small>DS1621 · KiCad project</small></div>
+    <nav aria-label="Workspace sections"><a href="#brief">Board brief</a><a href="#board-layout">Board layout</a><a href="#revision">Revise board</a><a href="#activity">Run activity</a></nav>
+    <a class="studio-sample" href="/proad-sample.zip" download>Download sample files</a>
+  </aside>
+  <div class="studio-task">
+    <h2>Design task</h2>
+        <form class="brief-pane" id="brief-form">
+          <div class="pane-heading"><label for="brief">Board brief</label><button type="button" class="text-link" id="example">Load example</button></div>
+          <textarea id="brief" required maxlength="1500" rows="7" placeholder="Describe your PCB and layout requirements"></textarea>
+          <p class="hint">Supports two-layer, 3.3 V I²C temperature sensor boards with two mounting holes and a connector on either side.</p>
+          <div class="controls"><button class="button primary" id="start" type="submit">Run design <span aria-hidden="true">↗</span></button><button class="button quiet" id="stop" type="button" hidden>Stop run</button></div>
+          <p id="error" class="error" role="alert" hidden></p>
+        </form>
+    <section id="activity"><h3>Run activity</h3>            <ul id="trace" class="trace" aria-label="Run activity"><li>Tool activity will appear here after you start a run.</li></ul></section>
+  </div>
+  <div class="studio-board" id="board-layout"><h2>Board layout</h2>
+        <div class="result-pane">
+          <ol class="stages" aria-label="Design stages"><li>Design</li><li>Route</li><li>Verify</li></ol>
+          <div class="output">
+            <div class="output-heading"><strong id="status" role="status">Ready to design</strong><span id="elapsed"></span></div>
+            <figure id="drawing-stage" class="board-stage">
+              <figcaption id="drawing-caption">Start a design to see the board take shape.</figcaption>
+              <svg id="drawing" role="img" aria-label="Board construction preview" viewBox="0 0 32 27"></svg>
+            </figure>
+            <div id="preview" class="preview" hidden>
+              <figure id="before-panel" hidden><figcaption>Before repair</figcaption><img id="before-board" alt="Routed layout rejected by KiCad"></figure>
+              <figure><figcaption>Verified layout</figcaption><img id="board" alt="Copper traces on the verified PCB"></figure>
+            </div>
+            <div id="summary" class="summary" hidden></div>
+            <p id="repair-summary" class="summary" hidden></p>
+            <div id="evidence" hidden></div>
+            <a class="text-link" id="report-link" hidden>Open verification report</a>
+
+            <div class="controls links"><a class="button primary" id="download" hidden>Download board package <span aria-hidden="true">↓</span></a><a class="text-link" id="audit" hidden>Download audit trail</a></div>
+          </div>
+        </div>
+    <section class="revision" id="revision">
+      <h3>Revise this board</h3>
+      <p id="revision-source">Start from the verified 30 × 25 mm sample. Choose the cable side or change the size.</p>
+      <form id="revision-form"><fieldset id="revision-controls" disabled>
+        <label>Connector edge<select id="revision-edge"><option>left</option><option>right</option></select></label>
+        <label>Width (mm)<input id="revision-width" type="number" min="28" max="30" step="any" value="30" required></label>
+        <label>Height (mm)<input id="revision-height" type="number" min="23" max="25" step="any" value="25" required></label>
+        <button class="button primary">Run revision</button>
+      </fieldset></form>
+      <p id="revision-error" role="alert"></p>
+      <div id="comparison" tabindex="-1" hidden></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

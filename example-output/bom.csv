@@ -1,0 +1,6 @@
+"Refs","Value","Footprint","Qty","DNP"
+"C1","100nF","Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm","1",""
+"J1","I2C","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","1",""
+"R1","4.7k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal","1",""
+"R2","4.7k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal","1",""
+"U1","DS1621","Package_DIP:DIP-8_W7.62mm","1",""
